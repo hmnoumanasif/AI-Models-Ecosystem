@@ -115,7 +115,9 @@ def test_every_bundled_dataset_runs_through_the_whole_pipeline_offline():
         assert len(read_dataset(BY_ID[dataset_id])[0]) == result["info"]["loaded_count"]
 
 
-def test_command_line_summary(monkeypatch, capsys):
+def test_command_line_summary(monkeypatch, capsys, tmp_path):
+    from src.extraction import api_client
+    monkeypatch.setattr(api_client, "RAW_DIR", tmp_path / "no_saved_data")
     monkeypatch.setattr(sys, "argv", ["pipeline", "--offline", "image_t2i"])
     pipeline.main()
     output = capsys.readouterr().out

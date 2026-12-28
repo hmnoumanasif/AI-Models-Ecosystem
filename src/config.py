@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # The project folder (the folder that contains app.py).
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,10 +26,20 @@ MAX_RETRY_WAIT = 30           # never wait longer than this (seconds) for a "Ret
 RETRY_STATUS_CODES = {429, 500, 502, 503, 504}   # temporary errors worth retrying
 
 
+class Settings(BaseSettings):
+    """API keys, read from environment variables or the .env file."""
+    model_config = SettingsConfigDict(
+        env_file=ROOT / ".env", env_file_encoding="utf-8", extra="ignore")
+
+    artificial_analysis_api_key: str | None = None
+    openrouter_api_key: str | None = None
+
+
 def get_api_key(env_name):
-    """Read an API key from the environment (.env file or Streamlit secrets).
-    Returns None if it is not set. Never print or log the key."""
-    value = os.getenv(env_name) if env_name else None
+    """Return the key, or None if it is not set. Never print or log it."""
+    if not env_name:
+        return None
+    value = getattr(Settings(), env_name.lower(), None)
     return value.strip() if value and value.strip() else None
 
 

@@ -5,6 +5,7 @@ from src.datasets import BY_ID
 from src.extraction.api_client import load_saved_snapshot
 from src.transformation.transform import transform_records
 from src.validation.schemas import validate_records
+from src.config import Settings
 
 
 def build_df(records):
@@ -45,7 +46,7 @@ def isolated_environment(tmp_path, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.setattr(pipeline, "RAW_DIR", tmp_path / "out_raw")
     monkeypatch.setattr(pipeline, "PROCESSED_DIR", tmp_path / "out_processed")
-
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
 
 @pytest.fixture
 def df():

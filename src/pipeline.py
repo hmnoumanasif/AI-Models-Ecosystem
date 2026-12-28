@@ -76,8 +76,12 @@ def run_etl(dataset, use_live=True):
     if df.empty:
         raise ValueError(f"No valid records were left for '{dataset.id}' after validation.")
     duplicates = len(valid) - len(df)
-    save_file(PROCESSED_DIR / f"{dataset.id}.csv", df.to_csv(index=False))
-
+    csv_path = PROCESSED_DIR / f"{dataset.id}.csv"
+    try:
+        csv_path.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(csv_path, index=False)
+    except OSError as error:
+        log.warning("Could not write %s: %s", csv_path, error)
     info.update({
         "run_at": utc_now().strftime("%Y-%m-%d %H:%M:%S"),
         "raw_count": len(records), "valid_count": len(valid),

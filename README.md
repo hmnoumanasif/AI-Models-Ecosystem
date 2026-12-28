@@ -53,8 +53,9 @@ Cleaning rules (also written as comments in the code):
 
 ```text
 app.py                      Streamlit app (categories, sidebar, loader, error handling)
+demo_rejected.py            Shows Pydantic rejecting a made-up bad record
 src/
-  config.py                 paths, retry settings, API keys from .env
+  config.py                 paths, retry settings, API keys (pydantic-settings)
   datasets.py               THE LIST of datasets and categories (add a dataset here)
   pipeline.py               Extract -> Validate -> Transform -> Load, for one or all datasets
   extraction/api_client.py  download, API key header, retries, pages, saved snapshots
@@ -68,7 +69,7 @@ src/
   ui/                       the interface: styles.py (light/dark CSS), palette.py (colours and fonts),
                             plots.py (interactive Plotly charts), tables.py (sortable tables), components.py
 tests/                      automated tests (no internet needed)
-data/raw/llm_catalog/       real OpenRouter download (2026-10-30), used when offline
+data/raw/llm_catalog/       real OpenRouter downloads; the newest is used when offline
 data/sample/                tiny SYNTHETIC files (made-up models), last-resort fallback
 .streamlit/config.toml      Streamlit base settings (the app draws its own light and dark look)
 ```
@@ -78,7 +79,7 @@ data/sample/                tiny SYNTHETIC files (made-up models), last-resort f
 Use Python **3.10 to 3.13** from python.org (the `py` launcher). The MSYS2/MinGW Python has no pip.
 
 ```powershell
-cd ai-model-ecosystem-intelligence
+cd AI Models Ecosystem
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -96,6 +97,7 @@ synthetic samples. Synthetic data is shown with a **red banner** and is never ca
 2. Put your key after `ARTIFICIAL_ANALYSIS_API_KEY=` (free key from artificialanalysis.ai).
 3. Restart the app and press **Fetch live data**. The key is only sent in the `x-api-key` header and is never
    logged or shown. `.env` is ignored by Git.
+The keys are read with `pydantic-settings` (see `src/config.py`).
 
 ### Pipeline from the terminal
 ```powershell
@@ -149,7 +151,8 @@ The cloud file system is temporary, so the database may be reset on restart; aft
 - The free benchmark tier has no context window or modality columns; those come from the OpenRouter catalog.
 - Image/Video/Speech free data contains Elo, confidence interval and creator only (no prices).
 - Catalog share and creator share are shares of the listed models, not market share. Correlation is not causation.
-- Live API calls were tested with mocked responses; the real keys must be tested on your own computer.
+- Automated tests use mocked API responses. Live calls for the language model catalog and Text to Image
+  were run successfully on 28 December 2026; the other datasets were not rechecked that day.
 - Switch between the Bright and Dark look with the switch at the top right of the page. The choice is kept in the
   address (`?theme=dark`), so a reload or a shared link keeps it.
 - The app shows no results on the very first visit. Press **Fetch live data** (per category): the pipeline runs and

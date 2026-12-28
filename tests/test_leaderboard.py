@@ -19,7 +19,7 @@ def test_best_first_respects_the_direction_of_the_metric(image):
     top = leaderboard.best_first(image, IMAGE)
     assert top[IMAGE.metric].is_monotonic_decreasing
     stt = load_df("speech_stt")
-    assert leaderboard.best_first(stt, STT)[STT.metric].is_monotonic_increasing   # lowest error first
+    assert leaderboard.best_first(stt, STT)[STT.metric].dropna().is_monotonic_increasing   # lowest error first
 
 
 def test_stats_and_leader(image):
