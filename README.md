@@ -160,3 +160,9 @@ The cloud file system is temporary, so the database may be reset on restart; aft
   results straight from the database. To see the empty first visit again, stop the app and delete that file.
 - Charts are interactive (hover for details, drag to zoom, double-click to reset, click a legend entry to hide it,
   camera icon to save a PNG). Tables sort when you click a column header.
+
+  ## Contributors
+
+- @hmnoumanasif
+- @muhammadnabeel-ai
+- Muhammad Sami Ullah (@su9447988-byte)
