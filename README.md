@@ -163,6 +163,6 @@ The cloud file system is temporary, so the database may be reset on restart; aft
 
   ## Contributors
 
-- @hmnoumanasif
-- @muhammadnabeel-ai
+- Muhammad Nouman Asif (@hmnoumanasif)
+- Muhammad Nabeel Suhail (@muhammadnabeel-ai)
 - Muhammad Sami Ullah (@su9447988-byte)
